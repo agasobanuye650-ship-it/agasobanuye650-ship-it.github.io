@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KigaliFoot Live - Amakuru, Stats, H2H & Live Stream</title>
+    <script src="https://tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        body { background-color: #0b0f19; color: #f3f4f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .tab-active { border-bottom: 3px solid #10b981; color: #10b981; font-weight: bold; }
+        .pitch { background: linear-gradient(90deg, #065f46 50%, #047857 50%); border: 2px solid #a7f3d0; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header / Navigation -->
+    <header class="bg-gray-900 border-b border-gray-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-futbol text-emerald-500 text-2xl animate-spin" style="animation-duration: 10s;"></i>
+                <span class="text-xl font-extrabold tracking-wider text-white">KIGALI<span class="text-emerald-500">FOOT</span></span>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#" class="text-emerald-400">Live Center</a>
+                <a href="#" class="text-gray-300 hover:text-white">Rwanda Premier League</a>
+                <a href="#" class="text-gray-300 hover:text-white">Champions League</a>
+                <a href="#" class="text-gray-300 hover:text-white">Amakuru</a>
+            </nav>
+            <button class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-1.5 rounded-full text-sm font-semibold">
+                <i class="fas fa-circle text-red-500 text-xs mr-1 animate-pulse"></i> LIVE (3)
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-6 flex-grow grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Left & Center Column (Video + Match Info + Tabs) -->
+        <div class="lg:col-span-2 space-y-6">
+            
+            <!-- Live Stream / 2D Tracker Box -->
+            <div class="bg-gray-900 rounded-xl overflow-hidden border border-gray-800 shadow-lg">
+                <div class="bg-gray-800 px-4 py-2 flex justify-between items-center text-xs">
+                    <span class="text-emerald-400 font-semibold"><i class="fas fa-trophy mr-1"></i> Rwanda Premier League • Umunsi wa 14</span>
+                    <div class="space-x-2">
+                        <button onclick="switchStream('video')" id="btn-video" class="bg-emerald-600 text-white px-2.5 py-1 rounded">Reba Video</button>
+                        <button onclick="switchStream('pitch')" id="btn-pitch" class="bg-gray-700 text-gray-300 px-2.5 py-1 rounded">2D Tracker</button>
+                    </div>
+                </div>
+
+                <!-- Video View -->
+                <div id="view-video" class="relative aspect-video bg-black flex flex-col items-center justify-center text-center p-6">
+                    <div class="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded flex items-center">
+                        <span class="w-2 h-2 bg-white rounded-full mr-1.5 animate-ping"></span> LIVE HD
+                    </div>
+                    <i class="fas fa-play-circle text-6xl text-emerald-500 hover:text-emerald-400 cursor-pointer mb-3 transition transform hover:scale-110"></i>
+                    <p class="text-lg font-bold">APR FC vs Rayon Sports - Direct</p>
+                    <p class="text-xs text-gray-400 mt-1">Kanda hano utangire kureba umukino (720p • Data Saver Available)</p>
+                </div>
+
+                <!-- 2D Pitch Tracker View (Hidden by default) -->
+                <div id="view-pitch" class="hidden aspect-video pitch relative flex items-center justify-center p-4">
+                    <div class="w-full h-full border-2 border-white/60 relative flex items-center justify-center">
+                        <div class="w-24 h-24 border-2 border-white/60 rounded-full"></div>
+                        <div class="h-full w-0.5 bg-white/60 absolute"></div>
+                        <div class="bg-gray-900/90 text-white px-4 py-2 rounded-lg text-center border border-emerald-400 z-10">
+                            <p class="text-xs text-emerald-400 font-bold uppercase">Dangerous Attack</p>
+                            <p class="text-sm font-semibold">APR FC iri gusatira izamu rya Rayon Sports!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scoreboard Bar -->
+                <div class="p-4 bg-gray-900 flex items-center justify-between border-t border-gray-800">
+                    <div class="flex items-center space-x-3 w-1/3">
+                        <div class="w-10 h-10 bg-white text-black font-bold rounded-full flex items-center justify-center">APR</div>
+                        <div>
+                            <h2 class="font-bold text-base md:text-lg">APR FC</h2>
+                            <span class="text-xs text-gray-400">2nd • 28 pts</span>
+                        </div>
+                    </div>
+                    <div class="text-center w-1/3">
+                        <div class="text-2xl md:text-3xl font-extrabold text-white tracking-widest">2 - 1</div>
+                        <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-semibold">68' • Igice cya 2</span>
+                    </div>
+                    <div class="flex items-center justify-end space-x-3 w-1/3 text-right">
+                        <div>
+                            <h2 class="font-bold text-base md:text-lg">Rayon Sports</h2>
+                            <span class="text-xs text-gray-400">1st • 30 pts</span>
+                        </div>
+                        <div class="w-10 h-10 bg-blue-600 text-white font-bold rounded-full flex items-center justify-center">RAY</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Match Tabs -->
+            <div class="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
+                <div class="flex border-b border-gray-800 text-sm overflow-x-auto">
+                    <button onclick="openTab('stats')" id="tab-stats" class="flex-1 py-3 px-4 text-center tab-active">Stats (Imibare)</button>
+                    <button onclick="openTab('h2h')" id="tab-h2h" class="flex-1 py-3 px-4 text-center text-gray-400 hover:text-white">H2H (Amateka)</button>
+                    <button onclick="openTab('lineups')" id="tab-lineups" class="flex-1 py-3 px-4 text-center text-gray-400 hover:text-white">Abakinnyi (4-3-3)</button>
+                    <button onclick="openTab('news')" id="tab-news" class="flex-1 py-3 px-4 text-center text-gray-400 hover:text-white">Amakuru</button>
+                </div>
+
+                <!-- Tab 1: Stats -->
+                <div id="content-stats" class="p-5 space-y-4">
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span>54%</span><span class="text-gray-400">Kwiharira umupira (Possession)</span><span>46%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden flex">
+                            <div class="bg-white h-full" style="width: 54%"></div>
+                            <div class="bg-blue-600 h-full" style="width: 46%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span>11</span><span class="text-gray-400">Amashoti yose (Total Shots)</span><span>8</span>
+                        </div>
+                        <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden flex">
+                            <div class="bg-white h-full" style="width: 58%"></div>
+                            <div class="bg-blue-600 h-full" style="width: 42%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span>5</span><span class="text-gray-400">Amashoti agana mu izamu (On Target)</span><span>3</span>
+                        </div>
+                        <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden flex">
+                            <div class="bg-white h-full" style="width: 62%"></div>
+                            <div class="bg-blue-600 h-full" style="width: 38%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span>6</span><span class="text-gray-400">Koruneri (Corners)</span><span>4</span>
+                        </div>
+                        <div class="w-full bg-gray-700 h-2 rounded-full overflow-hidden flex">
+                            <div class="bg-white h-full" style="width: 60%"></div>
+                            <div class="bg-blue-600 h-full" style="width: 40%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: H2H -->
+                <div id="content-h2h" class="p-5 hidden space-y-3">
+                    <h3 class="text-sm font-bold text-gray-300 mb-2">Imikino 4 iheruka guhuza amakipe yombi</h3>
+                    <div class="flex justify-between items-center bg-gray-800/60 p-3 rounded-lg text-sm">
+                        <span class="text-gray-400 text-xs">12 Ukwakira 2025</span>
